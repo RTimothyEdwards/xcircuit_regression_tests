@@ -1,0 +1,12 @@
+* rnd
+M1 vdd n3 n0 0 nmos w=1u l=1u
+M2 vdd vdd n0 vdd pmos w=1u l=1u
+M3 n5 n4 n1 vdd pmos w=1u l=1u
+M4 n3 n3 n4 vdd pmos w=1u l=1u
+M5 n5 n4 vdd 0 nmos w=1u l=1u
+M6 0 n1 vdd 0 nmos w=1u l=1u
+M7 n2 n2 n2 vdd pmos w=1u l=1u
+M8 0 n2 n1 0 nmos w=1u l=1u
+M9 0 0 n2 0 nmos w=1u l=1u
+M10 n3 n5 n0 vdd pmos w=1u l=1u
+.end

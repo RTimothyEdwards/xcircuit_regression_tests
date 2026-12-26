@@ -1,0 +1,13 @@
+* folded cascode
+M0 tail vbp1 vdd vdd pmos w=20u l=1u
+M1 f1 inp tail vdd pmos w=20u l=1u
+M2 f2 inn tail vdd pmos w=20u l=1u
+M3 f1 vbn1 0 0 nmos w=10u l=1u
+M4 f2 vbn1 0 0 nmos w=10u l=1u
+M5 a vbn2 f1 0 nmos w=10u l=1u
+M6 out vbn2 f2 0 nmos w=10u l=1u
+M7 a vbp2 c1 vdd pmos w=20u l=1u
+M8 out vbp2 c2 vdd pmos w=20u l=1u
+M9 c1 a vdd vdd pmos w=20u l=1u
+M10 c2 a vdd vdd pmos w=20u l=1u
+.end

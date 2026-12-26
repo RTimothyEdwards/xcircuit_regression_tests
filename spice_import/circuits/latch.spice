@@ -1,0 +1,8 @@
+* cross coupled inverters (sram cell)
+M1 q qb 0 0 nmos w=2u l=0.18u
+M2 qb q 0 0 nmos w=2u l=0.18u
+M3 q qb vdd vdd pmos w=2u l=0.18u
+M4 qb q vdd vdd pmos w=2u l=0.18u
+M5 bl wl q 0 nmos w=1u l=0.18u
+M6 blb wl qb 0 nmos w=1u l=0.18u
+.end

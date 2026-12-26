@@ -1,0 +1,8 @@
+* beta multiplier bias
+M1 vn vn 0 0 nmos w=2u l=1u
+M2 vp vn s 0 nmos w=8u l=1u
+R1 s 0 5k
+M3 vn vp vdd vdd pmos w=4u l=1u
+M4 vp vp vdd vdd pmos w=4u l=1u
+M5 iout vp vdd vdd pmos w=4u l=1u
+.end

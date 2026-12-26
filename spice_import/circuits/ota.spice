@@ -1,0 +1,14 @@
+* two stage miller opamp
+M1 n1 inn tail 0 nmos w=10u l=1u
+M2 n2 inp tail 0 nmos w=10u l=1u
+M3 n1 n1 vdd vdd pmos w=20u l=1u
+M4 n2 n1 vdd vdd pmos w=20u l=1u
+M5 tail bias 0 0 nmos w=10u l=1u
+M6 out n2 vdd vdd pmos w=80u l=1u
+M7 out bias 0 0 nmos w=40u l=1u
+M8 bias bias 0 0 nmos w=10u l=1u
+I1 vdd bias 20u
+R1 n2 nz 2k
+C1 nz out 3p
+C2 out 0 10p
+.end

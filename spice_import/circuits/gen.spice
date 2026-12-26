@@ -1,0 +1,21 @@
+* standard components of every kind
+.subckt gen a b c vdd vss
+M1 a b vss vss nmos w=2u l=0.18u
+M2 a b vdd vdd pmos w=4u l=0.18u m=3
+M3 c a b vss nmos w=1u l=0.18u
+M4 c a b b nmos w=1u l=0.18u
+R1 a c 10k
+R2 b c rpoly w=1u l=20u
+R3 c vss 4.7k m=2
+C1 c vss 1.5p
+L1 a b 3n
+V1 b vss dc 1.2 ac 1
+V2 a vss pwl(0 0 1n 1.8)
+I1 vdd b 20u
+D1 vss a dmod 2.0
+Q1 vdd a b mynpn
+Q2 vss c b mypnp
+XM9 a b vss vss some_nfet w=1 l=1
+XM8 c b vss vss some_nfet w='wp*2' l=1 m=2
+M8 c a vss vss nmos w='wp*2' l=0.5u
+.ends

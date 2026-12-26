@@ -1,0 +1,8 @@
+* level shifter
+M1 a ap vddh vddh pmos w=1u l=0.5u
+M2 ap a vddh vddh pmos w=1u l=0.5u
+M3 a in 0 0 nmos w=4u l=0.5u
+M4 ap inb 0 0 nmos w=4u l=0.5u
+M5 inb in vdd vdd pmos w=1u l=0.18u
+M6 inb in 0 0 nmos w=1u l=0.18u
+.end

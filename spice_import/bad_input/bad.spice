@@ -1,0 +1,11 @@
+* bad
+R1 a b
+C1
+M1 a b c
+R2 a b 1k
+C2 b 0 1p
+.control
+run
+meas x
+.endc
+.end

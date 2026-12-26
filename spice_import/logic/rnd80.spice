@@ -1,0 +1,84 @@
+* rnd80
+.subckt rnd80 in0 in1 in2 in3 in4 in5 clk rstb n63 VDD VSS
+x1 n0 f3 f15 VDD VSS sg13cmos5l_nand2_1
+x2 n1 n0 VDD VSS sg13cmos5l_inv_1
+x3 n2 f15 n0 VDD VSS sg13cmos5l_and2_1
+x4 n3 f9 f14 VDD VSS sg13cmos5l_xor2_1
+x5 n4 f15 f6 VDD VSS sg13cmos5l_or2_1
+x6 n5 f13 n1 VDD VSS sg13cmos5l_and2_1
+x7 n6 n4 n3 n0 VDD VSS sg13cmos5l_nand3_1
+x8 n7 n1 VDD VSS sg13cmos5l_inv_1
+x9 n8 n2 f14 f10 VDD VSS sg13cmos5l_a21oi_1
+x10 n9 n0 n2 VDD VSS sg13cmos5l_nand2_1
+x11 n10 n2 VDD VSS sg13cmos5l_inv_1
+x12 n11 n5 f15 n10 VDD VSS sg13cmos5l_nand3_1
+x13 n12 n1 n11 VDD VSS sg13cmos5l_and2_1
+x14 n13 n1 n4 VDD VSS sg13cmos5l_nand2_1
+x15 n14 n2 n8 VDD VSS sg13cmos5l_and2_1
+x16 n15 n6 n9 n11 VDD VSS sg13cmos5l_mux2_1
+x17 n16 n4 n9 n8 VDD VSS sg13cmos5l_mux2_1
+x18 n17 n15 n8 n12 VDD VSS sg13cmos5l_mux2_1
+x19 n18 n9 VDD VSS sg13cmos5l_inv_1
+x20 n19 n7 n17 n11 VDD VSS sg13cmos5l_a21oi_1
+x21 n20 n16 n14 n9 VDD VSS sg13cmos5l_a21oi_1
+x22 n21 n11 n14 n15 VDD VSS sg13cmos5l_a21oi_1
+x23 n22 n21 n20 n13 VDD VSS sg13cmos5l_mux2_1
+x24 n23 n16 n14 n18 VDD VSS sg13cmos5l_a21oi_1
+x25 n24 n21 n17 n22 VDD VSS sg13cmos5l_mux2_1
+x26 n25 n16 n22 VDD VSS sg13cmos5l_or2_1
+x27 n26 n21 n16 VDD VSS sg13cmos5l_and2_1
+x28 n27 n17 n26 n24 VDD VSS sg13cmos5l_a21oi_1
+x29 n28 n22 n27 n26 VDD VSS sg13cmos5l_mux2_1
+x30 n29 n19 n26 n18 VDD VSS sg13cmos5l_nand3_1
+x31 n30 n24 n21 n26 VDD VSS sg13cmos5l_a21oi_1
+x32 n31 n29 n22 VDD VSS sg13cmos5l_nor2_1
+x33 n32 n31 n21 VDD VSS sg13cmos5l_nand2_1
+x34 n33 n19 n28 VDD VSS sg13cmos5l_nor2_1
+x35 n34 n24 n29 VDD VSS sg13cmos5l_nand2_1
+x36 n35 n31 n22 VDD VSS sg13cmos5l_or2_1
+x37 n36 n24 n26 n25 VDD VSS sg13cmos5l_mux2_1
+x38 n37 n23 n29 VDD VSS sg13cmos5l_or2_1
+x39 n38 n24 n29 VDD VSS sg13cmos5l_nand2_1
+x40 n39 n27 VDD VSS sg13cmos5l_inv_1
+x41 n40 n36 n26 VDD VSS sg13cmos5l_or2_1
+x42 n41 n28 n40 VDD VSS sg13cmos5l_nor2_1
+x43 n42 n28 n39 VDD VSS sg13cmos5l_nand2_1
+x44 n43 n34 n33 VDD VSS sg13cmos5l_nand2_1
+x45 n44 n43 n32 VDD VSS sg13cmos5l_and2_1
+x46 n45 n39 n42 VDD VSS sg13cmos5l_and2_1
+x47 n46 n38 n41 VDD VSS sg13cmos5l_nand2_1
+x48 n47 n45 n36 VDD VSS sg13cmos5l_nand2_1
+x49 n48 n34 n47 VDD VSS sg13cmos5l_and2_1
+x50 n49 n44 VDD VSS sg13cmos5l_inv_1
+x51 n50 n40 n41 VDD VSS sg13cmos5l_nor2_1
+x52 n51 n37 n41 n44 VDD VSS sg13cmos5l_a21oi_1
+x53 n52 n50 n47 n49 VDD VSS sg13cmos5l_mux2_1
+x54 n53 n43 n51 VDD VSS sg13cmos5l_nand2_1
+x55 n54 n53 n49 n51 VDD VSS sg13cmos5l_nand3_1
+x56 n55 n48 n44 VDD VSS sg13cmos5l_and2_1
+x57 n56 n52 n55 VDD VSS sg13cmos5l_nor2_1
+x58 n57 n56 VDD VSS sg13cmos5l_inv_1
+x59 n58 n44 n51 VDD VSS sg13cmos5l_nor2_1
+x60 n59 n53 n54 VDD VSS sg13cmos5l_and2_1
+x61 n60 n53 n54 n51 VDD VSS sg13cmos5l_nand3_1
+x62 n61 n60 n52 VDD VSS sg13cmos5l_and2_1
+x63 n62 n52 n57 VDD VSS sg13cmos5l_xor2_1
+x64 n63 n59 n49 n60 VDD VSS sg13cmos5l_nand3_1
+x65 f0 clk n59 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x66 f1 clk n32 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x67 f2 clk n27 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x68 f3 clk n40 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x69 f4 clk n26 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x70 f5 clk n32 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x71 f6 clk n34 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x72 f7 clk n34 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x73 f8 clk n30 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x74 f9 clk n53 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x75 f10 clk n38 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x76 f11 clk n56 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x77 f12 clk n26 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x78 f13 clk n39 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x79 f14 clk n38 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x80 f15 clk n52 rstb VDD VSS sg13cmos5l_dfrbpq_1
+.ends
+.end

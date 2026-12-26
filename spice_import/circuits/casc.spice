@@ -1,0 +1,12 @@
+* telescopic cascode ota
+M1 x1 inp tail 0 nmos w=10u l=1u
+M2 x2 inn tail 0 nmos w=10u l=1u
+M3 o1 vbn x1 0 nmos w=10u l=1u
+M4 out vbn x2 0 nmos w=10u l=1u
+M5 o1 vbp y1 vdd pmos w=20u l=1u
+M6 out vbp y2 vdd pmos w=20u l=1u
+M7 y1 o1 vdd vdd pmos w=20u l=1u
+M8 y2 o1 vdd vdd pmos w=20u l=1u
+M9 tail vbt 0 0 nmos w=20u l=1u
+C1 out 0 1p
+.end

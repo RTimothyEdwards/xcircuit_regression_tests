@@ -1,0 +1,9 @@
+* lc oscillator
+M1 p n t 0 nmos w=8u l=0.18u
+M2 n p t 0 nmos w=8u l=0.18u
+M3 p n vdd vdd pmos w=16u l=0.18u
+M4 n p vdd vdd pmos w=16u l=0.18u
+M5 t vb 0 0 nmos w=20u l=0.5u
+L1 p n 1n
+C1 p n 1p
+.end

@@ -1,0 +1,5 @@
+# The symbols of xschem itself, and those in this directory
+set XSCHEM_LIBRARY_PATH "${XSCHEM_SHAREDIR}/xschem_library"
+append XSCHEM_LIBRARY_PATH ":${XSCHEM_SHAREDIR}/xschem_library/devices"
+append XSCHEM_LIBRARY_PATH ":[file dirname [info script]]"
+set netlist_show_noconn 0

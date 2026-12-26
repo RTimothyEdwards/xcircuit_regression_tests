@@ -1,0 +1,6 @@
+* nand2
+M1 y a n1 0 nmos w=2u l=0.18u
+M2 n1 b 0 0 nmos w=2u l=0.18u
+M3 y a vdd vdd pmos w=2u l=0.18u
+M4 y b vdd vdd pmos w=2u l=0.18u
+.end

@@ -1,0 +1,91 @@
+# Build xcircuit and run the regression tests.
+#
+# This is a "reusable workflow":  it does not run by itself, but is called
+# by other workflows, either by the one in the xcircuit repository (for pull
+# requests to xcircuit) or by nightly.yml in this repository.
+#
+# Inputs:
+#   xcircuit_repository, xcircuit_ref:  the xcircuit source to test.  If
+#	empty, the repository and commit that triggered the calling workflow
+#	are used, which is what the xcircuit repository's workflow wants (for
+#	a pull request, that is the pull request merged into master).
+#   tests_ref:  the version of this repository to use.
+
+name: Regression tests
+
+on:
+  workflow_call:
+    inputs:
+      xcircuit_repository:
+        type: string
+        default: ''
+      xcircuit_ref:
+        type: string
+        default: ''
+      tests_ref:
+        type: string
+        default: main
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out xcircuit
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.xcircuit_repository != '' && inputs.xcircuit_repository || github.repository }}
+          ref: ${{ inputs.xcircuit_ref != '' && inputs.xcircuit_ref || github.ref }}
+          path: xcircuit
+
+      - name: Check out the regression tests
+        uses: actions/checkout@v7
+        with:
+          repository: RTimothyEdwards/xcircuit_regression_tests
+          ref: ${{ inputs.tests_ref }}
+          path: tests
+
+      - name: Install packages
+        run: tests/ci/install_packages.sh
+
+      - name: Build xcircuit
+        working-directory: xcircuit
+        run: |
+          # GCC 15 and later compile C23 by default, in which the older
+          # function declarations in xcircuit are errors, so use C17.
+          ./configure --prefix=${GITHUB_WORKSPACE}/install CFLAGS="-g -O2 -std=gnu17"
+          make -j$(nproc)
+          make install
+
+      - name: Build xschem
+        run: tests/ci/install_xschem.sh ${GITHUB_WORKSPACE}/install
+
+      - name: Install PDKs
+        run: |
+          # The ciel version is fixed, like the PDK versions in pdk_versions
+          pipx install ciel==3.0.0
+          tests/ci/install_pdks.sh ${GITHUB_WORKSPACE}/pdk
+
+      - name: Run the regression tests
+        env:
+          PDK_ROOT: ${{ github.workspace }}/pdk
+        run: |
+          export PATH=${GITHUB_WORKSPACE}/install/bin:${PATH}
+          cd xcircuit && echo "xcircuit: $(git log -1 --format='%h %s')" && cd ..
+          set +e -o pipefail
+          tests/run_tests.sh -j $(nproc) 2>&1 | tee results.txt
+          status=$?
+          # Show the results on the workflow run's summary page
+          echo '```' >> ${GITHUB_STEP_SUMMARY}
+          cat results.txt >> ${GITHUB_STEP_SUMMARY}
+          echo '```' >> ${GITHUB_STEP_SUMMARY}
+          exit ${status}
+
+      - name: Save the output of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-tests
+          path: tests/**/work/
+          if-no-files-found: ignore

@@ -1,0 +1,14 @@
+* three levels, shared net names, undefined block
+.subckt inv a y vdd vss
+M1 y a vss vss nmos w=1u l=1u
+M2 y a vdd vdd pmos w=2u l=1u
+.ends
+.subckt buf a y vdd vss
+X1 a mid vdd vss inv
+X2 mid y vdd vss inv
+.ends
+X1 in mid vdd 0 buf
+X2 mid out vdd 0 buf
+X3 out in q mystery
+C1 out 0 1p
+.end

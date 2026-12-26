@@ -1,0 +1,10 @@
+* pseudo differential with common mode and load
+M1 x1 inp tail 0 nmos w=10u l=1u
+M2 x2 inn tail 0 nmos w=10u l=1u
+M3 x1 vb vdd vdd pmos w=20u l=1u
+M4 x2 vb vdd vdd pmos w=20u l=1u
+M5 tail vbt 0 0 nmos w=20u l=1u
+R1 x1 x2 100k
+C1 x1 0 1p
+C2 x2 0 1p
+.end

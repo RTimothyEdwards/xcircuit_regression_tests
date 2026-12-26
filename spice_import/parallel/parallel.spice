@@ -1,0 +1,13 @@
+* parallel devices
+.subckt parallel in out bias vdd vss
+M1 out in vss vss nmos w=1u l=0.5u
+M2 out in vss vss nmos w=1u l=0.5u
+M3 vss in out vss nmos w=1u l=0.5u
+M4 out bias vdd vdd pmos w=4u l=0.5u m=2
+M5 out bias vdd vdd pmos w=4u l=0.5u m=3
+M6 out bias vdd vdd pmos w=5u l=0.5u
+M7 bias bias vdd vdd pmos w=4u l=0.5u
+Q1 vss vss bias mypnp
+Q2 vss vss bias mypnp
+.ends
+.end

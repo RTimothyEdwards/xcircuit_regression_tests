@@ -1,0 +1,19 @@
+* one of each kind of device
+.subckt devices in out bias vdd vss
+R1 in bb 10k
+R2 out vss {rval*2}
+C1 out vss 1p
+L1 in ll 10n
+R3 ll vss 50
+M1 out bb vss vss nmos w=1u l=0.18u
+M2 out bb vdd vdd pmos w=2u l=0.18u
+Q1 vdd in out mynpn
+Q2 vss bb out mypnp 2
+D1 vss in dmod
+D2 in vdd dmod 2.0
+V1 bias vss dc 3 pulse(0 1.8 0 1n 1n 5n 10n)
+V2 v2 vss sin(0 1 1k)
+R4 v2 bias 1k
+I1 vdd bias 10u
+.ends
+.end

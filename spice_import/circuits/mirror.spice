@@ -1,0 +1,10 @@
+* NMOS mirror 1:3 outputs and PMOS mirror
+I1 vdd bias 10u
+M1 bias bias 0 0 nmos w=2u l=1u
+M2 o1 bias 0 0 nmos w=2u l=1u
+M3 o2 bias 0 0 nmos w=4u l=1u
+M4 o1 o1 vdd vdd pmos w=4u l=1u
+M5 out o1 vdd vdd pmos w=4u l=1u
+R1 vdd o2 10k
+R2 out 0 10k
+.end

@@ -1,0 +1,12 @@
+* shift8
+.subckt shift8 clk rstb din dout VDD VSS
+x1 q0 clk din rstb VDD VSS sg13cmos5l_dfrbpq_1
+x2 q1 clk q0 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x3 q2 clk q1 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x4 q3 clk q2 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x5 q4 clk q3 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x6 q5 clk q4 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x7 q6 clk q5 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x8 dout clk q6 rstb VDD VSS sg13cmos5l_dfrbpq_1
+.ends
+.end

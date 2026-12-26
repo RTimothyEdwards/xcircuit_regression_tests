@@ -1,0 +1,11 @@
+* D latch with transmission gates
+.subckt dlat d clk clkb q vdd vss
+M1 d clk a vss nmos w=1u l=0.18u
+M2 d clkb a vdd pmos w=2u l=0.18u
+M3 qb a vss vss nmos w=1u l=0.18u
+M4 qb a vdd vdd pmos w=2u l=0.18u
+M5 q qb vss vss nmos w=1u l=0.18u
+M6 q qb vdd vdd pmos w=2u l=0.18u
+M7 q clkb a vss nmos w=1u l=0.18u
+M8 q clk a vdd pmos w=2u l=0.18u
+.ends

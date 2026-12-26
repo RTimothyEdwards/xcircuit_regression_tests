@@ -1,0 +1,24 @@
+* adder4
+.subckt adder4 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout VDD VSS
+x1 p0 a0 b0 VDD VSS sg13cmos5l_xor2_1
+x2 s0 p0 cin VDD VSS sg13cmos5l_xor2_1
+x3 g0 a0 b0 VDD VSS sg13cmos5l_nand2_1
+x4 t0 p0 cin VDD VSS sg13cmos5l_nand2_1
+x5 c1 g0 t0 VDD VSS sg13cmos5l_nand2_1
+x6 p1 a1 b1 VDD VSS sg13cmos5l_xor2_1
+x7 s1 p1 c1 VDD VSS sg13cmos5l_xor2_1
+x8 g1 a1 b1 VDD VSS sg13cmos5l_nand2_1
+x9 t1 p1 c1 VDD VSS sg13cmos5l_nand2_1
+x10 c2 g1 t1 VDD VSS sg13cmos5l_nand2_1
+x11 p2 a2 b2 VDD VSS sg13cmos5l_xor2_1
+x12 s2 p2 c2 VDD VSS sg13cmos5l_xor2_1
+x13 g2 a2 b2 VDD VSS sg13cmos5l_nand2_1
+x14 t2 p2 c2 VDD VSS sg13cmos5l_nand2_1
+x15 c3 g2 t2 VDD VSS sg13cmos5l_nand2_1
+x16 p3 a3 b3 VDD VSS sg13cmos5l_xor2_1
+x17 s3 p3 c3 VDD VSS sg13cmos5l_xor2_1
+x18 g3 a3 b3 VDD VSS sg13cmos5l_nand2_1
+x19 t3 p3 c3 VDD VSS sg13cmos5l_nand2_1
+x20 cout g3 t3 VDD VSS sg13cmos5l_nand2_1
+.ends
+.end

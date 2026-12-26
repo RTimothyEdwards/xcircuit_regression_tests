@@ -1,0 +1,11 @@
+* strongarm comparator
+M1 tail clk 0 0 nmos w=8u l=0.18u
+M2 x inp tail 0 nmos w=8u l=0.18u
+M3 y inn tail 0 nmos w=8u l=0.18u
+M4 outn outp x 0 nmos w=4u l=0.18u
+M5 outp outn y 0 nmos w=4u l=0.18u
+M6 outn outp vdd vdd pmos w=4u l=0.18u
+M7 outp outn vdd vdd pmos w=4u l=0.18u
+M8 outn clk vdd vdd pmos w=2u l=0.18u
+M9 outp clk vdd vdd pmos w=2u l=0.18u
+.end

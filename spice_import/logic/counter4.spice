@@ -1,0 +1,15 @@
+* counter4
+.subckt counter4 clk rstb en q0 q1 q2 q3 VDD VSS
+x1 d0 q0 en VDD VSS sg13cmos5l_xor2_1
+x2 q0 clk d0 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x3 e1 en q0 VDD VSS sg13cmos5l_and2_1
+x4 d1 q1 e1 VDD VSS sg13cmos5l_xor2_1
+x5 q1 clk d1 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x6 e2 e1 q1 VDD VSS sg13cmos5l_and2_1
+x7 d2 q2 e2 VDD VSS sg13cmos5l_xor2_1
+x8 q2 clk d2 rstb VDD VSS sg13cmos5l_dfrbpq_1
+x9 e3 e2 q2 VDD VSS sg13cmos5l_and2_1
+x10 d3 q3 e3 VDD VSS sg13cmos5l_xor2_1
+x11 q3 clk d3 rstb VDD VSS sg13cmos5l_dfrbpq_1
+.ends
+.end

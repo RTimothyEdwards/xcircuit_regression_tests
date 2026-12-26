@@ -1,0 +1,9 @@
+* latch
+.subckt latch d en q qb VDD VSS
+x1 sb d en VDD VSS sg13cmos5l_nand2_1
+x2 db d VDD VSS sg13cmos5l_inv_1
+x3 rb db en VDD VSS sg13cmos5l_nand2_1
+x4 q sb qb VDD VSS sg13cmos5l_nand2_1
+x5 qb rb q VDD VSS sg13cmos5l_nand2_1
+.ends
+.end

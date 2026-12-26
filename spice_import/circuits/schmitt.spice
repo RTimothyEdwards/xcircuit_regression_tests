@@ -1,0 +1,9 @@
+* 6-FET Schmitt trigger inverter
+.subckt schmitt in out vdd vss
+M1 x in vss vss nmos w=2u l=0.18u
+M2 out in x vss nmos w=2u l=0.18u
+M3 vdd out x vss nmos w=1u l=0.18u
+M4 y in vdd vdd pmos w=4u l=0.18u
+M5 out in y vdd pmos w=4u l=0.18u
+M6 vss out y vdd pmos w=2u l=0.18u
+.ends

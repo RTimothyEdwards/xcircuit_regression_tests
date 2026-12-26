@@ -1,0 +1,6 @@
+* cmos inverter with load
+M1 out in 0 0 nmos w=2u l=0.18u
+M2 out in vdd vdd pmos w=4u l=0.18u
+C1 out 0 10f
+V1 vdd 0 1.8
+.end

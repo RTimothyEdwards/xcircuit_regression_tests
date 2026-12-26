@@ -1,0 +1,47 @@
+* fresh 3
+M1 n25 0 vdd vdd pmos w=1u l=1u
+M2 vdd n17 n9 0 nmos w=1u l=1u
+M3 n10 n19 n5 vdd pmos w=1u l=1u
+M4 vdd n19 n4 vdd pmos w=1u l=1u
+M5 vdd n13 n7 vdd pmos w=1u l=1u
+M6 n20 n18 n7 0 nmos w=1u l=1u
+M7 n18 n6 n16 vdd pmos w=1u l=1u
+M8 n6 0 0 0 nmos w=1u l=1u
+R9 n1 n9 1k
+M10 n5 n6 n4 0 nmos w=1u l=1u
+M11 n24 vdd n2 vdd pmos w=1u l=1u
+M12 n20 0 n5 0 nmos w=1u l=1u
+M13 n4 n1 0 0 nmos w=1u l=1u
+M14 n2 n19 0 0 nmos w=1u l=1u
+C15 n3 n3 1p
+M16 n6 n8 n21 0 nmos w=1u l=1u
+R17 n4 n13 1k
+M18 0 n0 0 0 nmos w=1u l=1u
+R19 n14 0 1k
+R20 n26 vdd 1k
+M21 n11 n14 n9 0 nmos w=1u l=1u
+M22 n3 n21 n18 0 nmos w=1u l=1u
+M23 n8 0 vdd 0 nmos w=1u l=1u
+M24 n0 n23 n2 vdd pmos w=1u l=1u
+M25 n5 n10 vdd vdd pmos w=1u l=1u
+M26 0 n25 n25 0 nmos w=1u l=1u
+M27 n21 vdd n20 0 nmos w=1u l=1u
+M28 n4 n25 vdd 0 nmos w=1u l=1u
+M29 n7 n25 n6 0 nmos w=1u l=1u
+M30 n11 n9 n16 vdd pmos w=1u l=1u
+M31 n8 n14 n15 0 nmos w=1u l=1u
+M32 n8 n6 n12 0 nmos w=1u l=1u
+M33 n2 n21 n11 vdd pmos w=1u l=1u
+M34 vdd n22 vdd vdd pmos w=1u l=1u
+M35 n5 n21 vdd 0 nmos w=1u l=1u
+M36 n22 n18 n6 0 nmos w=1u l=1u
+C37 n25 0 1p
+M38 n25 n13 n2 0 nmos w=1u l=1u
+C39 n25 n22 1p
+M40 n16 n6 vdd vdd pmos w=1u l=1u
+M41 n11 n15 n14 vdd pmos w=1u l=1u
+M42 0 n20 n22 0 nmos w=1u l=1u
+M43 n19 n9 n1 0 nmos w=1u l=1u
+M44 n15 n20 n13 0 nmos w=1u l=1u
+M45 n1 n23 n12 0 nmos w=1u l=1u
+.end

@@ -1,0 +1,23 @@
+# Run the regression tests on the current xcircuit master branch:
+#   - every night, after the xcircuit repository is mirrored to GitHub;
+#   - whenever the tests in this repository change;
+#   - by hand, from the "Actions" tab ("Run workflow").
+
+name: Nightly regression tests
+
+on:
+  schedule:
+    # 09:00 UTC is 4am (EST) or 5am (EDT) in New York, after the 3am
+    # mirror of the xcircuit repository to GitHub.
+    - cron: '0 9 * * *'
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  regression:
+    uses: ./.github/workflows/regression.yml
+    with:
+      xcircuit_repository: RTimothyEdwards/xcircuit
+      xcircuit_ref: master
+      tests_ref: ${{ github.sha }}
