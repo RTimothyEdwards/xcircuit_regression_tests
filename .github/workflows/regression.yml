@@ -52,6 +52,11 @@ jobs:
       - name: Build xcircuit
         working-directory: xcircuit
         run: |
+          # The files made by automake and autoconf are in the repository and
+          # up to date, but git does not keep the dates of files, so "make"
+          # may try to make them again.  Set the dates in the right order.
+          touch aclocal.m4
+          touch configure Makefile.in
           # GCC 15 and later compile C23 by default, in which the older
           # function declarations in xcircuit are errors, so use C17.
           ./configure --prefix=${GITHUB_WORKSPACE}/install CFLAGS="-g -O2 -std=gnu17"
