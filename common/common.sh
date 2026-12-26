@@ -125,9 +125,11 @@ skip_test() {
 # if there is no Xvfb.  The display is closed when the test ends.
 #
 #   start_display [wm]	With "wm", also run a window manager.
+#   start_display batch	For a test that uses run_xcircuit, but runs another
+#			program that needs a display.
 
 start_display() {
-    if [ -n "${VALGRIND}" ]; then
+    if [ -n "${VALGRIND}" ] && [ "$1" != "batch" ]; then
 	skip_test "opens a window (not run under valgrind)"
     fi
     require_command Xvfb

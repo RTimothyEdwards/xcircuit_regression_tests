@@ -18,7 +18,10 @@ cd ${src}
 git init --quiet
 git fetch --quiet --depth 1 https://github.com/StefanSchippers/xschem.git ${VERSION}
 git checkout --quiet FETCH_HEAD
+
+# GCC 15 and later compile C23 by default, in which the older function
+# declarations in xschem are errors, so use C17.
 ./configure --prefix=$1
-make
+make CC="gcc -std=gnu17"
 make install
 rm -rf ${src}

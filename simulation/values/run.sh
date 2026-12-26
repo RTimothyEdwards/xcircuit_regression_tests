@@ -9,6 +9,10 @@ require_command ${NGSPICE}
 require_command ${XSCHEM}
 
 cp ${TESTDIR}/*.sch ${TESTDIR}/*.sym ${WORK}
+# Without a display, ngspice (at least versions 44 and 45) crashes when it
+# is run with pipes, although it does not open any window here
+
+start_display batch
 cd ${WORK}
 run_xcircuit ${TESTDIR}/values.tcl > run.log
 expect_done run.log $?
