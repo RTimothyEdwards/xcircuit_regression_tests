@@ -55,7 +55,7 @@ they are not seen, and do not disturb what is on the screen.
 
 | Directory       | Tests |
 |-----------------|-------|
-| `core/`         | Loading and saving, colors, images, bounding box, types of files |
+| `core/`         | Loading and saving, colors, images, bounding box, types of files, Chipmunk files |
 | `spice_import/` | Drawing schematics from SPICE netlists |
 | `xschem_import/`, `xschem_export/` | Reading and writing xschem files |
 | `simulation/`   | Running ngspice from xcircuit and showing values |
