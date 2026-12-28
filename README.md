@@ -56,9 +56,9 @@ they are not seen, and do not disturb what is on the screen.
 
 | Directory       | Tests |
 |-----------------|-------|
-| `core/`         | Loading and saving, colors, images, bounding box, types of files, Chipmunk files, links between pages, selections inside of objects |
+| `core/`         | Loading and saving, colors, images, bounding box, types of files, Chipmunk files, links between pages, selections inside of objects, expressions |
 | `spice_import/` | Drawing schematics from SPICE netlists |
-| `xschem_import/`, `xschem_export/` | Reading and writing xschem files |
+| `xschem_import/`, `xschem_export/` | Reading and writing xschem files, with graphs and launchers |
 | `simulation/`   | Running ngspice from xcircuit and showing values, live simulation with Chipmunk, oscilloscope |
 | `window/`       | Startup, keys, menus, text editing, Action mode, and the parameter window |
 | `common/`       | `common.sh`, functions used by the tests, `window.tcl`, procedures for tests that use the mouse, and `netcmp.py`, which compares two netlists |
