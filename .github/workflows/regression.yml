@@ -63,6 +63,9 @@ jobs:
           make -j$(nproc)
           make install
 
+      - name: Build Chipmunk
+        run: tests/ci/install_chipmunk.sh ${GITHUB_WORKSPACE}/install
+
       - name: Build xschem
         run: tests/ci/install_xschem.sh ${GITHUB_WORKSPACE}/install
 

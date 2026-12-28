@@ -47,20 +47,21 @@ XCIRCUIT=<dir>/bin/xcircuit ./run_tests.sh
 
 Some tests need other programs, and are skipped if they are not installed:
 [xschem](https://github.com/StefanSchippers/xschem) (newer than 3.4.6, see
-`ci/install_xschem.sh`), ngspice, Ghostscript, the open PDKs, and Xvfb for
-the tests that open a window.  Those windows are on a virtual display, so
+`ci/install_xschem.sh`), ngspice, Ghostscript, the open PDKs, the Tcl package of
+[Chipmunk](https://github.com/RTimothyEdwards/Chipmunk) (see
+`ci/install_chipmunk.sh`), and Xvfb for the tests that open a window.  Those windows are on a virtual display, so
 they are not seen, and do not disturb what is on the screen.
 
 ## Contents
 
 | Directory       | Tests |
 |-----------------|-------|
-| `core/`         | Loading and saving, colors, images, bounding box, types of files, Chipmunk files |
+| `core/`         | Loading and saving, colors, images, bounding box, types of files, Chipmunk files, links between pages, selections inside of objects |
 | `spice_import/` | Drawing schematics from SPICE netlists |
 | `xschem_import/`, `xschem_export/` | Reading and writing xschem files |
-| `simulation/`   | Running ngspice from xcircuit and showing values |
-| `window/`       | Startup, keys, menus, and text editing in a window |
-| `common/`       | `common.sh`, functions used by the tests, and `netcmp.py`, which compares two netlists |
+| `simulation/`   | Running ngspice from xcircuit and showing values, live simulation with Chipmunk, oscilloscope |
+| `window/`       | Startup, keys, menus, text editing, Action mode, and the parameter window |
+| `common/`       | `common.sh`, functions used by the tests, `window.tcl`, procedures for tests that use the mouse, and `netcmp.py`, which compares two netlists |
 | `tools/`        | `compare_xschem.sh` (see below) |
 | `ci/`           | Scripts used by the workflow on GitHub |
 
@@ -107,8 +108,8 @@ A test is a directory containing an executable `run.sh`, which sources
 - `expect_line`, `expect_no_line`, and `expect_count` look for text in a
   file, and `expect_netlist` compares two netlists as circuits, so that the
   order of the devices and the names of unnamed nets do not matter.
-- `require_command`, `require_pdk`, and `require_xcircuit_version` skip the
-  test if something is missing.  A test that goes with a fix to xcircuit
+- `require_command`, `require_pdk`, `require_chipmunk`, and
+  `require_xcircuit_version` skip the test if something is missing.  A test that goes with a fix to xcircuit
   gives the first version that has the fix.
 
 Netlists and schematics in tests should be small and written for the case

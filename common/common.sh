@@ -229,6 +229,21 @@ require_xcircuit_version() {
     fi
 }
 
+# Skip the test (exit code 77) unless xcircuit finds the Tcl package of
+# Chipmunk (https://github.com/RTimothyEdwards/Chipmunk), which simulates a
+# schematic while it is drawn.  XCircuit looks for it in its own prefix, in
+# /usr/local and /usr, and in the directories in TCLLIBPATH.
+
+require_chipmunk() {
+    cat > ${WORK}/chipmunk.tcl <<-EOF
+	puts "CHIPMUNK [catch {xcircuit::chip::init}]"
+	xcircuit::quitnocheck
+	EOF
+    if ! run_xcircuit ${WORK}/chipmunk.tcl | grep -a -q "^CHIPMUNK 0"; then
+	skip_test "needs the Tcl package of Chipmunk (not found)"
+    fi
+}
+
 # Checks.  Each prints a line describing the result and sets the variable
 # "status" to 1 on failure.  Patterns are extended regular expressions
 # (grep -E).
